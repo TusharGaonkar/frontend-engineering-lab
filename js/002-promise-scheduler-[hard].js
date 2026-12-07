@@ -1,29 +1,32 @@
-// ## Promise Scheduler - Hard - Rippling, Meta (concurrency test)
+/*
+## Promise Scheduler - Hard - Rippling, Meta (concurrency test)
 
-// Implement a Promise Scheduler that manages an array of asynchronous tasks.
+Implement a Promise Scheduler that manages an array of asynchronous tasks.
 
-// ### Requirements
-//   - Execute tasks sequentially using`run()`.
-// - Support pausing execution using`pause()`, allowing the current task to finish before stopping.
-// - Resume execution from the next unexecuted task when `run()` is called again.
-// - Provide execution status through`getState()`.
-// - Execute all remaining unexecuted tasks concurrently using`runAllUnexecutedFunctions()`.
-// - Prevent duplicate task execution and handle invalid task inputs.
+### Requirements
+  - Execute tasks sequentially using`run()`.
+- Support pausing execution using`pause()`, allowing the current task to finish before stopping.
+- Resume execution from the next unexecuted task when `run()` is called again.
+- Provide execution status through`getState()`.
+- Execute all remaining unexecuted tasks concurrently using`runAllUnexecutedFunctions()`.
+- Prevent duplicate task execution and handle invalid task inputs.
 
-// ### Method Return Values
+### Method Return Values
 
-//   | Method | Expected return |
-// | ---| ---|
-// | `constructor(tasks)` | Scheduler instance |
-// | `run()` | `Promise<void>` |
-// | `pause()` | `Promise<void>` |
-// | `getState()` | `{ currentIndex, total, isPaused }` |
-// | `runAllUnexecutedFunctions()` | `Promise<void>` |
+  | Method | Expected return |
+| ---| ---|
+| `constructor(tasks)` | Scheduler instance |
+| `run()` | `Promise<void>` |
+| `pause()` | `Promise<void>` |
+| `getState()` | `{ currentIndex, total, isPaused }` |
+| `runAllUnexecutedFunctions()` | `Promise<void>` |
 
-// ### Input Validation
-//   - `tasks` must be an array.
-// - Every element must be a function.
+### Input Validation
+  - `tasks` must be an array.
+- Every element must be a function.
+*/
 
+// ----------------------------------- My Solution ------------------------------------------------------
 class PromiseScheduler {
   constructor(tasks) {
     if(!Array.isArray(tasks)) throw new Error();
@@ -102,7 +105,7 @@ class PromiseScheduler {
 }
 
 
-// Test cases:)
+// ---------------------------------Test cases-----------------------------------------------------------
 const results = [];
 
 const scheduler = new PromiseScheduler([
